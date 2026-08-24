@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Proposta Comercial — E-commerce Drogaria São Camilo</title>
+<style>
+:root{
+  --azul:#12276b; --azul-esc:#0b1740; --vermelho:#9f0c16; --tinta:#101828;
+  --texto:#39414f; --cinza:#6b7280; --linha:#e2e7f0; --fundo:#f4f6fb; --verde:#148a4e;
+}
+@page { size: A4; margin: 0; }
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family:"Segoe UI",-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--texto); font-size:10.2pt; line-height:1.6; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.page{
+  width:210mm; height:297mm; padding:17mm 16mm 20mm; margin:0 auto;
+  position:relative; page-break-after:always; background:#fff; overflow:hidden;
+}
+.page:last-child{page-break-after:auto;}
+h1,h2,h3,h4{color:var(--tinta); margin:0 0 .45em; line-height:1.18; letter-spacing:-.02em;}
+h1{font-size:26pt; font-weight:800;}
+h2{font-size:16pt; font-weight:800;}
+h3{font-size:11.5pt; font-weight:800;}
+p{margin:0 0 .7em;}
+strong{color:var(--tinta);}
+ul{margin:0 0 .8em; padding-left:1.1em;}
+li{margin-bottom:.28em;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:7px; font-size:7.6pt; font-weight:800;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--vermelho); margin-bottom:8px;
+}
+.eyebrow::before{content:""; width:18px; height:2.5px; background:var(--vermelho); border-radius:2px;}
+.muted{color:var(--cinza);}
+.small{font-size:8.8pt;}
+
+/* ---------- cabeçalho / rodapé de página ---------- */
+.ph{display:flex; justify-content:space-between; align-items:center;
+    border-bottom:1px solid var(--linha); padding-bottom:8px; margin-bottom:20px;}
+.ph .marca{display:flex; align-items:center; gap:8px;}
+.ph .marca img{height:23px; width:auto;}
+.capa-logo img{height:54px; width:auto;}
+.ph svg{width:24px; height:24px;}
+.ph b{font-size:9pt; color:var(--azul); letter-spacing:-.01em;}
+.ph span{font-size:8pt; color:var(--cinza);}
+.pf{position:absolute; left:16mm; right:16mm; bottom:10mm;
+    display:flex; justify-content:space-between; font-size:7.6pt; color:#98a1b0;
+    border-top:1px solid var(--linha); padding-top:7px;}
+
+/* ---------- capa ---------- */
+.capa{background:linear-gradient(158deg,#12276b 0%,#0b1740 100%); color:#fff; padding:0;
+      display:flex; flex-direction:column; position:relative;}
+.capa::after{content:""; position:absolute; right:-90px; bottom:-110px; width:360px; height:360px;
+             border:38px solid rgba(255,255,255,.055); border-radius:50%;}
+.capa-corpo{padding:18mm 16mm 0; flex:1; position:relative; z-index:2;}
+.capa h1{color:#fff; font-size:30pt; max-width:15em; margin-bottom:14px;}
+.capa h1 em{font-style:normal; color:#ff9fae;}
+.capa .sub{font-size:11.5pt; color:rgba(255,255,255,.8); max-width:34em;}
+.capa-logo{display:flex; align-items:center; gap:12px; margin-bottom:16mm;}
+.capa-logo svg{width:52px; height:52px;}
+.capa-logo .kick{font-size:7.4pt; letter-spacing:.32em; text-transform:uppercase;
+                 color:rgba(255,255,255,.6); font-weight:700; display:block;}
+.capa-logo .nome{font-size:17pt; font-weight:900; color:#fff; letter-spacing:-.03em; display:block; line-height:1;}
+.capa-destaques{margin-top:26mm; display:grid; gap:11px; max-width:74%;}
+.capa-destaques div{border-left:2.5px solid var(--vermelho); padding:2px 0 2px 13px;}
+.capa-destaques b{display:block; color:#fff; font-size:10.4pt; font-weight:800; letter-spacing:-.01em;}
+.capa-destaques span{display:block; font-size:9pt; color:rgba(255,255,255,.62);}
+.capa-meta{margin-top:auto; padding:0 16mm 16mm; position:relative; z-index:2;
+           display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+.capa-meta div{border-top:2px solid rgba(255,255,255,.22); padding-top:9px;}
+.capa-meta small{display:block; font-size:7.4pt; letter-spacing:.13em; text-transform:uppercase;
+                 color:rgba(255,255,255,.55); font-weight:700; margin-bottom:2px;}
+.capa-meta b{font-size:10pt; color:#fff; font-weight:700;}
+.selo{display:inline-block; background:var(--vermelho); color:#fff; font-size:8pt; font-weight:800;
+      letter-spacing:.08em; text-transform:uppercase; padding:6px 13px; border-radius:999px; margin-bottom:20px;}
+
+/* ---------- blocos ---------- */
+.caixa{background:var(--fundo); border-radius:9px; padding:14px 16px; margin-bottom:12px;}
+.caixa-destaque{background:rgba(159, 12, 22,.055); border-left:3px solid var(--vermelho);
+                border-radius:0 9px 9px 0; padding:13px 16px; margin-bottom:12px;}
+.caixa-ok{background:rgba(20,138,78,.07); border-left:3px solid var(--verde);
+          border-radius:0 9px 9px 0; padding:13px 16px; margin-bottom:12px;}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+
+table{width:100%; border-collapse:collapse; font-size:9.4pt; margin-bottom:11px;}
+th{background:var(--azul); color:#fff; text-align:left; font-size:8.2pt; letter-spacing:.07em;
+   text-transform:uppercase; padding:8px 10px; font-weight:800;}
+td{padding:8px 10px; border-bottom:1px solid var(--linha); vertical-align:top;}
+tr:nth-child(even) td{background:#fafbfd;}
+td.num{text-align:right; white-space:nowrap; font-weight:700; color:var(--tinta);}
+.tag{display:inline-block; font-size:7.4pt; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
+     padding:2px 7px; border-radius:999px; white-space:nowrap;}
+.tag-voce{background:rgba(18,39,107,.1); color:var(--azul);}
+.tag-cliente{background:rgba(159, 12, 22,.09); color:var(--vermelho);}
+.tag-terceiro{background:rgba(181,115,10,.12); color:#8a5806;}
+
+/* ---------- telas ---------- */
+.tela{border:1px solid var(--linha); border-radius:8px; overflow:hidden; margin-bottom:6px;
+      box-shadow:0 2px 10px rgba(16,24,40,.07);}
+/* o Chrome headless gera 16px de borda branca à direita; a largura extra recorta essa faixa */
+.tela img{display:block; width:101.25%; max-width:none;}
+.tela.t03 img{width:101.36%;}
+.tela.t05 img{width:103.31%;}
+.tela.w88{width:88%; margin-inline:auto;}
+.tela.w70{width:70%; margin-inline:auto;}
+.tela.w62{width:62%; margin-inline:auto;}
+.tela.w56{width:56%; margin-inline:auto;}
+.legenda{font-size:8.4pt; color:var(--cinza); margin-bottom:16px;}
+.legenda b{color:var(--tinta);}
+
+/* ---------- planos ---------- */
+.planos{display:grid; grid-template-columns:repeat(3,1fr); gap:11px; margin-bottom:16px;}
+.plano{border:1.5px solid var(--linha); border-radius:11px; padding:15px 14px; display:flex; flex-direction:column;}
+.plano.rec{border-color:var(--vermelho); border-width:2px; background:rgba(159, 12, 22,.03);}
+.plano .fita{font-size:7.2pt; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+             color:var(--vermelho); margin-bottom:5px; height:11px;}
+.plano h3{font-size:12pt; margin-bottom:3px;}
+.plano .preco{font-size:19pt; font-weight:900; color:var(--azul); letter-spacing:-.03em; margin:7px 0 3px;}
+.plano.rec .preco{color:var(--vermelho);}
+.plano ul{padding-left:0; list-style:none; margin-top:9px; font-size:8.9pt;}
+.plano li{padding-left:15px; position:relative; margin-bottom:5px; line-height:1.45;}
+.plano li::before{content:"✓"; position:absolute; left:0; color:var(--verde); font-weight:900;}
+.plano li.no{color:#a8b0bd;}
+.plano li.no::before{content:"—"; color:#c5ccd8;}
+
+.etapas{display:grid; gap:9px;}
+.etapa{display:flex; gap:12px; align-items:flex-start; background:var(--fundo);
+       border-radius:8px; padding:11px 13px;}
+.etapa b.n{flex:none; width:22px; height:22px; border-radius:50%; background:var(--azul); color:#fff;
+           display:flex; align-items:center; justify-content:center; font-size:8.4pt; font-weight:800;}
+.etapa .txt{flex:1;}
+.etapa .txt strong{display:block; font-size:9.8pt;}
+.etapa .txt span{font-size:8.8pt; color:var(--cinza);}
+.etapa .prazo{font-size:8.2pt; font-weight:800; color:var(--azul); white-space:nowrap; padding-top:2px;}
+
+.assinatura{display:grid; grid-template-columns:1fr 1fr; gap:34px; margin-top:32px;}
+.assinatura div{border-top:1px solid var(--tinta); padding-top:7px; font-size:8.6pt;}
+.validade{background:var(--tinta); color:#fff; border-radius:10px; padding:16px 18px; margin-top:6px;}
+.validade h3{color:#fff; margin-bottom:4px;}
+.validade p{color:rgba(255,255,255,.72); margin:0; font-size:9.2pt;}
+.validade b{color:#ff9fae;}
+</style>
+</head>
+<body>
+
+<!-- ============================ 1 · CAPA ============================ -->
+<section class="page capa">
+  <div class="capa-corpo">
+    <div class="capa-logo">
+      <img src="../assets/img/simbolo-sao-camilo.png" alt="">
+      <span>
+        <span class="kick">Drogaria</span>
+        <span class="nome">São Camilo</span>
+      </span>
+    </div>
+    <span class="selo">Proposta comercial</span>
+    <h1>Loja virtual com <em>estoque por unidade</em>, para as 10 filiais.</h1>
+    <p class="sub">
+      Um site de vendas em que o cliente escolhe a filial mais próxima e vê, na hora,
+      o que existe naquele balcão — com retirada em 1 hora ou entrega no mesmo dia.
+    </p>
+
+    <div class="capa-destaques">
+      <div>
+        <b>Estoque real por loja</b>
+        <span>O site nunca vende o que não existe naquela unidade.</span>
+      </div>
+      <div>
+        <b>Retirada em 1 hora</b>
+        <span>A capilaridade das 10 filiais vira vantagem competitiva.</span>
+      </div>
+      <div>
+        <b>Sem comissão sobre vendas</b>
+        <span>Plataforma própria, sem taxa por pedido nem aluguel de loja.</span>
+      </div>
+    </div>
+  </div>
+  <div class="capa-meta">
+    <div><small>Preparada para</small><b>Drogaria São Camilo</b></div>
+    <div><small>Apresentada por</small><b>Raphael Sampaio Bianchini</b></div>
+    <div><small>Válida até</small><b>27 de agosto de 2026</b></div>
+  </div>
+</section>
+
+<!-- ======================= 2 · ENTENDIMENTO ======================= -->
+<section class="page">
+  <div class="ph">
+    <div class="marca"><img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo"></div>
+    <span>Proposta comercial · 12/08/2026</span>
+  </div>
+
+  <span class="eyebrow">O contexto</span>
+  <h2>Dez lojas, dez estoques, nenhum canal digital</h2>
+  <p>
+    A Drogaria São Camilo tem uma vantagem que as grandes redes não têm: presença real em dez pontos da região
+    e uma equipe que conhece o cliente. O que falta é o canal que transforma essa capilaridade em vendas fora do balcão.
+  </p>
+  <p>
+    O erro comum é montar um e-commerce que ignora as filiais — um estoque único, fictício, que vende o que não existe
+    e frustra o cliente na retirada. <strong>A proposta aqui é o contrário:</strong> o site nasce sabendo que são dez lojas
+    diferentes, com estoques diferentes.
+  </p>
+
+  <div class="grid2" style="margin:18px 0 4px">
+    <div class="caixa-destaque">
+      <h3>O problema a resolver</h3>
+      <p style="margin:0" class="small">
+        Cliente compra online um item que a loja perto dele não tem. Resultado: cancelamento,
+        reembolso, reclamação e uma venda perdida que era do concorrente desde o começo.
+      </p>
+    </div>
+    <div class="caixa-ok">
+      <h3>A solução proposta</h3>
+      <p style="margin:0" class="small">
+        Catálogo único, estoque por filial. O cliente escolhe a unidade e passa a ver apenas
+        o que dá para comprar de verdade — com o prazo real daquela loja.
+      </p>
+    </div>
+  </div>
+
+  <span class="eyebrow" style="margin-top:14px">O que isso destrava</span>
+  <h2>Cinco ganhos concretos</h2>
+  <table>
+    <tr><td style="width:34%"><strong>Retirada em 1 hora</strong></td>
+        <td>O cliente compra do celular e busca no balcão. Frete zero para ele, custo zero para a loja.</td></tr>
+    <tr><td><strong>Entrega no mesmo dia</strong></td>
+        <td>Saindo da filial mais próxima, não de um centro de distribuição que a rede não tem.</td></tr>
+    <tr><td><strong>Dez páginas no Google</strong></td>
+        <td>Cada unidade com página própria, endereço e horário — buscas do tipo "farmácia perto de mim".</td></tr>
+    <tr><td><strong>Menos cancelamento</strong></td>
+        <td>Não se vende o que não existe naquela loja. A promessa feita é a promessa cumprida.</td></tr>
+    <tr><td><strong>Base de clientes própria</strong></td>
+        <td>Cadastro, histórico e contato no seu banco de dados — não no aplicativo de um terceiro.</td></tr>
+  </table>
+
+  <div class="pf"><span>Proposta comercial — Drogaria São Camilo</span><span>Página 2</span></div>
+</section>
+
+<!-- ========================= 3 · AS TELAS ========================= -->
+<section class="page">
+  <div class="ph">
+    <div class="marca"><img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo"></div>
+    <span>Proposta comercial · 12/08/2026</span>
+  </div>
+
+  <span class="eyebrow">Protótipo navegável</span>
+  <h2>Não é ilustração: é a tela funcionando</h2>
+  <p style="margin-bottom:16px">
+    As imagens a seguir são capturas de um protótipo real, já construído e navegável, com a identidade visual da
+    São Camilo aplicada. Não é uma simulação em Photoshop — é o site rodando.
+  </p>
+
+  <div class="tela w70"><img src="img/01-home.png" alt="Página inicial com seletor de unidade"></div>
+  <p class="legenda">
+    <b>Página inicial.</b> A primeira decisão do visitante é escolher a unidade. A partir dela, todo o site
+    — preço, estoque e prazo — passa a falar daquela loja específica.
+  </p>
+
+  <div class="tela w70"><img src="img/02-vitrine.png" alt="Vitrine de produtos com estoque por filial"></div>
+  <p class="legenda" style="margin-bottom:0">
+    <b>Vitrine com estoque real.</b> Repare nos quatro estados possíveis: em estoque, últimas unidades,
+    indisponível nesta loja (com o botão bloqueado) e o atalho "ver 9 unidades", que mostra onde encontrar o item.
+  </p>
+
+  <div class="pf"><span>Proposta comercial — Drogaria São Camilo</span><span>Página 3</span></div>
+</section>
+
+<!-- ======================= 4 · MAIS TELAS ======================= -->
+<section class="page">
+  <div class="ph">
+    <div class="marca"><img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo"></div>
+    <span>Proposta comercial · 12/08/2026</span>
+  </div>
+
+  <div class="tela t03 w62"><img src="img/03-disponibilidade.png" alt="Disponibilidade do produto por unidade"></div>
+  <p class="legenda">
+    <b>Disponibilidade por unidade.</b> Quando falta na loja escolhida, em vez de perder a venda o site mostra
+    exatamente onde há o produto e quanto há. A venda muda de filial em vez de ir para o concorrente.
+  </p>
+
+  <div class="tela w88"><img src="img/04-unidades.png" alt="Grade das dez unidades"></div>
+  <p class="legenda" style="margin-bottom:0">
+    <b>As dez unidades.</b> Cada filial com endereço, horário, telefone e diferencial — e uma página
+    própria, que é o que o Google usa para rankear buscas do tipo "farmácia perto de mim".
+  </p>
+
+  <div class="pf"><span>Proposta comercial — Drogaria São Camilo</span><span>Página 4</span></div>
+</section>
+
+<!-- ==================== 5 · MOBILE E TECNOLOGIA ==================== -->
+<section class="page">
+  <div class="ph">
+    <div class="marca"><img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo"></div>
+    <span>Proposta comercial · 12/08/2026</span>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1.25fr; gap:20px; align-items:start">
+    <div>
+      <div class="tela t05"><img src="img/05-mobile.png" alt="Versão para celular"></div>
+      <p class="legenda" style="margin-bottom:0">
+        <b>No celular.</b> Onde a maioria das compras de farmácia acontece. O layout foi construído
+        pensando primeiro nessa tela, e só depois adaptado para o computador.
+      </p>
+    </div>
+    <div>
+      <span class="eyebrow">A base tecnológica</span>
+      <h2>Sem mensalidade de plataforma, sem comissão sobre vendas</h2>
+      <p class="small">
+        O site será construído em <strong>WordPress com WooCommerce</strong> — a plataforma de e-commerce
+        mais usada do mundo, presente em cerca de um terço das lojas virtuais. Não há taxa por venda
+        nem mensalidade de licença, como acontece em plataformas fechadas.
+      </p>
+      <div class="caixa">
+        <h3>O que isso significa na prática</h3>
+        <ul class="small" style="margin:0">
+          <li><strong>O site é de vocês.</strong> Código, dados e cadastro de clientes ficam no servidor da drogaria.</li>
+          <li><strong>Sem dependência de fornecedor.</strong> Qualquer profissional de WordPress consegue dar manutenção.</li>
+          <li><strong>Cresce junto.</strong> Novas filiais entram no mesmo site, sem refazer nada.</li>
+        </ul>
+      </div>
+      <div class="caixa-ok">
+        <h3>O módulo de estoque por filial</h3>
+        <p class="small" style="margin:0">
+          É a parte desenvolvida sob medida para este projeto: uma camada que faz o WooCommerce
+          responder o estoque da loja escolhida, e não um número único para toda a rede.
+          É o que nenhuma solução pronta de prateleira entrega.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pf"><span>Proposta comercial — Drogaria São Camilo</span><span>Página 5</span></div>
+</section>
+
+<!-- ======================== 5 · INVESTIMENTO ======================== -->
+<section class="page">
+  <div class="ph">
+    <div class="marca"><img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo"></div>
+    <span>Proposta comercial · 12/08/2026</span>
+  </div>
+
+  <span class="eyebrow">Investimento</span>
+  <h2>Três formatos possíveis</h2>
+  <p style="margin-bottom:14px">
+    Os valores abaixo são de projeto — pagos uma única vez. A manutenção mensal é contratada à parte
+    e está detalhada logo abaixo.
+  </p>
+
+  <div class="planos">
+    <div class="plano">
+      <span class="fita">&nbsp;</span>
+      <h3>Essencial</h3>
+      <span class="small muted">Loja no ar, estoque manual</span>
+      <div class="preco">R$ 14.000</div>
+      <ul>
+        <li>Site e loja completos</li>
+        <li>Identidade visual aplicada</li>
+        <li>Catálogo e checkout</li>
+        <li>Pix, cartão e boleto</li>
+        <li>Páginas das 10 unidades</li>
+        <li class="no">Estoque por filial</li>
+        <li class="no">Integração com o sistema</li>
+      </ul>
+    </div>
+
+    <div class="plano rec">
+      <span class="fita">Recomendado</span>
+      <h3>Completo</h3>
+      <span class="small muted">Com estoque por unidade</span>
+      <div class="preco">R$ 20.000</div>
+      <ul>
+        <li>Tudo do Essencial</li>
+        <li><strong>Estoque separado por filial</strong></li>
+        <li><strong>Integração com o sistema de vocês</strong></li>
+        <li>Retirada na loja por unidade</li>
+        <li>Envio de receita no checkout</li>
+        <li>Treinamento da equipe</li>
+        <li>30 dias de garantia e ajustes</li>
+      </ul>
+    </div>
+
+    <div class="plano">
+      <span class="fita">&nbsp;</span>
+      <h3>Completo +</h3>
+      <span class="small muted">Pronto para vender no dia 1</span>
+      <div class="preco">R$ 28.000</div>
+      <ul>
+        <li>Tudo do Completo</li>
+        <li><strong>500 produtos cadastrados</strong></li>
+        <li>com foto e descrição</li>
+        <li><strong>12 meses de manutenção</strong></li>
+        <li>inclusos no valor</li>
+        <li>Relatórios mensais</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Itens contratados à parte</h3>
+  <table>
+    <tr><th style="width:44%">Item</th><th>Descrição</th><th style="width:22%; text-align:right">Valor</th></tr>
+    <tr>
+      <td><strong>Diagnóstico de integração</strong></td>
+      <td>Levantamento técnico junto ao fornecedor do sistema de PDV, com relatório do caminho viável.
+          <strong>Abatido integralmente</strong> caso o projeto seja fechado.</td>
+      <td class="num">R$ 1.500</td>
+    </tr>
+    <tr>
+      <td><strong>Manutenção mensal</strong></td>
+      <td>Hospedagem gerenciada, backup diário, atualizações de segurança, suporte e até 2h de ajustes por mês.</td>
+      <td class="num">R$ 1.200 / mês</td>
+    </tr>
+    <tr>
+      <td><strong>Cadastro de produtos</strong></td>
+      <td>Foto, descrição, categoria e dados técnicos. Valor por item, com desconto acima de 500 unidades.</td>
+      <td class="num">R$ 6 / produto</td>
+    </tr>
+  </table>
+
+  <div class="caixa-destaque">
+    <h3>Custos de terceiros — pagos direto pelo fornecedor</h3>
+    <p class="small" style="margin:0">
+      Domínio (~R$ 60/ano), certificado de segurança (incluso na hospedagem), licença do tema Astra Pro
+      (~R$ 350/ano) e taxas das maquininhas e do Pix, cobradas pelo meio de pagamento escolhido.
+      <strong>Não há comissão sobre vendas</strong> — nem minha, nem da plataforma.
+    </p>
+  </div>
+
+  <div class="pf"><span>Proposta comercial — Drogaria São Camilo</span><span>Página 6</span></div>
+</section>
+
+<!-- ====================== 6 · RESPONSABILIDADES ====================== -->
+<section class="page">
+  <div class="ph">
+    <div class="marca"><img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo"></div>
+    <span>Proposta comercial · 12/08/2026</span>
+  </div>
+
+  <span class="eyebrow">Divisão de responsabilidades</span>
+  <h2>Quem faz o quê</h2>
+  <p style="margin-bottom:14px">
+    Projeto de e-commerce só dá certo quando as duas partes sabem o que cabe a cada uma.
+    Esta tabela faz parte do contrato.
+  </p>
+
+  <table>
+    <tr><th style="width:52%">Entrega</th><th>Responsável</th></tr>
+    <tr><td>Design, layout e identidade visual aplicada</td><td><span class="tag tag-voce">Fornecedor</span></td></tr>
+    <tr><td>Desenvolvimento do site e da loja</td><td><span class="tag tag-voce">Fornecedor</span></td></tr>
+    <tr><td>Módulo de estoque por filial</td><td><span class="tag tag-voce">Fornecedor</span></td></tr>
+    <tr><td>Configuração de pagamentos e fretes</td><td><span class="tag tag-voce">Fornecedor</span></td></tr>
+    <tr><td>Treinamento da equipe e manual de uso</td><td><span class="tag tag-voce">Fornecedor</span></td></tr>
+    <tr><td>Desenvolvimento da integração com o PDV</td><td><span class="tag tag-voce">Fornecedor</span></td></tr>
+    <tr><td>Liberação de acesso técnico ao sistema de PDV</td><td><span class="tag tag-terceiro">Fornecedor do PDV</span> <span class="tag tag-cliente">Cliente</span></td></tr>
+    <tr><td>Contratação de domínio e hospedagem</td><td><span class="tag tag-cliente">Cliente</span></td></tr>
+    <tr><td>Fotos, descrições e preços dos produtos</td><td><span class="tag tag-cliente">Cliente</span></td></tr>
+    <tr><td>Textos institucionais e políticas da loja</td><td><span class="tag tag-cliente">Cliente</span></td></tr>
+    <tr><td>Dados legais: CNPJ, AFE/ANVISA, CRF e farmacêutico responsável</td><td><span class="tag tag-cliente">Cliente</span></td></tr>
+    <tr><td>Definição dos itens que não podem ser vendidos online</td><td><span class="tag tag-cliente">Farmacêutico(a) RT</span></td></tr>
+    <tr><td>Separação, conferência e embalagem dos pedidos</td><td><span class="tag tag-cliente">Cliente</span></td></tr>
+    <tr><td>Entregadores e logística de última milha</td><td><span class="tag tag-cliente">Cliente</span></td></tr>
+    <tr><td>Atendimento ao cliente e pós-venda</td><td><span class="tag tag-cliente">Cliente</span></td></tr>
+  </table>
+
+  <div class="caixa-destaque">
+    <h3>Duas condições para o projeto funcionar</h3>
+    <p class="small" style="margin:0 0 6px">
+      <strong>1. Acesso ao sistema de PDV.</strong> A integração depende de o fornecedor do sistema atual disponibilizar
+      acesso técnico (API, exportação ou banco de dados). Sem isso, o estoque passa a ser atualizado manualmente ou por
+      planilha — o que muda o escopo e será renegociado antes de qualquer execução.
+    </p>
+    <p class="small" style="margin:0">
+      <strong>2. Uma pessoa responsável pelos pedidos em cada loja.</strong> Alguém precisa receber, separar e embalar.
+      É a causa número um de fracasso em e-commerce de farmácia — e não se resolve com software.
+    </p>
+  </div>
+
+  <div class="pf"><span>Proposta comercial — Drogaria São Camilo</span><span>Página 7</span></div>
+</section>
+
+<!-- ======================= 7 · PRAZOS E ESCOPO ======================= -->
+<section class="page">
+  <div class="ph">
+    <div class="marca"><img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo"></div>
+    <span>Proposta comercial · 12/08/2026</span>
+  </div>
+
+  <span class="eyebrow">Como o projeto acontece</span>
+  <h2>Etapas e prazos</h2>
+
+  <div class="etapas" style="margin-bottom:18px">
+    <div class="etapa"><b class="n">1</b><span class="txt"><strong>Diagnóstico de integração</strong>
+      <span>Conversa com o fornecedor do PDV e definição do caminho técnico.</span></span><span class="prazo">1 semana</span></div>
+    <div class="etapa"><b class="n">2</b><span class="txt"><strong>Identidade e telas</strong>
+      <span>Aprovação do layout, com base no protótipo já apresentado.</span></span><span class="prazo">1 semana</span></div>
+    <div class="etapa"><b class="n">3</b><span class="txt"><strong>Construção da loja</strong>
+      <span>Site, catálogo, checkout, pagamentos e páginas das unidades.</span></span><span class="prazo">3 semanas</span></div>
+    <div class="etapa"><b class="n">4</b><span class="txt"><strong>Estoque por filial e integração</strong>
+      <span>Módulo multi-estoque e sincronização com o sistema de vocês.</span></span><span class="prazo">2 a 4 semanas</span></div>
+    <div class="etapa"><b class="n">5</b><span class="txt"><strong>Testes, treinamento e ajustes</strong>
+      <span>Operação assistida com a equipe, em uma loja piloto.</span></span><span class="prazo">1 semana</span></div>
+    <div class="etapa"><b class="n">6</b><span class="txt"><strong>Publicação e acompanhamento</strong>
+      <span>Loja no ar, com 30 dias de garantia e ajustes inclusos.</span></span><span class="prazo">30 dias</span></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>O que está incluso</h3>
+      <ul class="small">
+        <li>Site responsivo, otimizado para celular</li>
+        <li>Loja completa com carrinho e checkout</li>
+        <li>Pix, cartão de crédito e boleto</li>
+        <li>Retirada na loja e entrega por região</li>
+        <li>Envio de receita no checkout</li>
+        <li>Páginas individuais das 10 unidades</li>
+        <li>Painel para a equipe gerenciar pedidos</li>
+        <li>Configuração de SEO e Google</li>
+        <li>Treinamento da equipe (2 encontros)</li>
+        <li>30 dias de garantia após a publicação</li>
+      </ul>
+    </div>
+    <div>
+      <h3>O que não está incluso</h3>
+      <ul class="small">
+        <li>Cadastro dos produtos (orçado à parte)</li>
+        <li>Produção de fotos e textos de produto</li>
+        <li>Hospedagem, domínio e licenças de terceiros</li>
+        <li>Gestão de tráfego pago e anúncios</li>
+        <li>Criação de conteúdo para redes sociais</li>
+        <li>Aplicativo para celular (apenas site)</li>
+        <li>Integração com marketplaces e delivery</li>
+        <li>Emissão de nota fiscal eletrônica</li>
+        <li>Adaptações em sistemas internos da rede</li>
+        <li>Novas funcionalidades após a aprovação do escopo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="caixa">
+    <p class="small" style="margin:0">
+      <strong>Sobre o prazo total:</strong> considerando o formato Completo, a estimativa é de
+      <strong>8 a 10 semanas</strong> entre a assinatura e a loja no ar. A etapa 4 é a única com faixa aberta,
+      porque depende do fornecedor do sistema de PDV — e será fechada ao término do diagnóstico.
+    </p>
+  </div>
+
+  <div class="pf"><span>Proposta comercial — Drogaria São Camilo</span><span>Página 8</span></div>
+</section>
+
+<!-- ====================== 8 · CONDIÇÕES E ACEITE ====================== -->
+<section class="page">
+  <div class="ph">
+    <div class="marca"><img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo"></div>
+    <span>Proposta comercial · 12/08/2026</span>
+  </div>
+
+  <span class="eyebrow">Condições comerciais</span>
+  <h2>Pagamento e formalização</h2>
+
+  <table>
+    <tr><th style="width:26%">Parcela</th><th>Quando</th><th style="width:24%; text-align:right">Formato Completo</th></tr>
+    <tr><td><strong>40% · Entrada</strong></td><td>Na assinatura do contrato, para início dos trabalhos</td><td class="num">R$ 8.000</td></tr>
+    <tr><td><strong>30% · Entrega da loja</strong></td><td>Com o site aprovado e publicado</td><td class="num">R$ 6.000</td></tr>
+    <tr><td><strong>30% · Integração</strong></td><td>Com o estoque por filial em funcionamento</td><td class="num">R$ 6.000</td></tr>
+    <tr><td colspan="2" style="text-align:right"><strong>Total do projeto</strong></td><td class="num" style="font-size:11pt">R$ 20.000</td></tr>
+  </table>
+
+  <div class="grid2" style="margin-bottom:6px">
+    <div class="caixa">
+      <h3>Formas de pagamento</h3>
+      <p class="small" style="margin:0">Pix, transferência ou boleto. Parcelamento no cartão sob consulta,
+      com acréscimo das taxas da operadora.</p>
+    </div>
+    <div class="caixa">
+      <h3>Propriedade do trabalho</h3>
+      <p class="small" style="margin:0">Todo o código, o site e os dados são da Drogaria São Camilo.
+      Não há dependência de fornecedor: se um dia quiserem trocar, levam tudo.</p>
+    </div>
+  </div>
+
+  <div class="validade">
+    <h3>Validade desta proposta</h3>
+    <p>
+      Os valores e prazos aqui apresentados são válidos por <b>15 dias corridos</b>, até
+      <b>27 de agosto de 2026</b>. Após essa data, a proposta pode ser revista em função de custos de
+      terceiros e disponibilidade de agenda. O escopo descrito neste documento é o que será executado;
+      alterações posteriores serão orçadas separadamente.
+    </p>
+  </div>
+
+  <h3 style="margin-top:22px">Próximo passo</h3>
+  <p class="small">
+    Para começar, basta aprovar o formato escolhido e agendarmos o diagnóstico de integração — a etapa que
+    define o prazo final do projeto. É a partir dela que todas as demais datas ficam fechadas.
+  </p>
+
+  <div class="assinatura">
+    <div>
+      <strong>Raphael Sampaio Bianchini</strong><br>
+      <span class="muted">CPF 152.566.866-82</span><br>
+      <span class="muted">(38) 99898-1213 · raphaelsampaio.b123@gmail.com</span>
+    </div>
+    <div>
+      <strong>Drogaria São Camilo</strong><br>
+      <span class="muted">Nome e assinatura do responsável · Data ___/___/______</span>
+    </div>
+  </div>
+
+  <div class="pf"><span>Proposta comercial — Drogaria São Camilo</span><span>Página 9</span></div>
+</section>
+
+</body>
+</html>

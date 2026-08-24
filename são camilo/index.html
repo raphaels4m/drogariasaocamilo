@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drogaria São Camilo — Sua farmácia de bairro, agora online</title>
+<meta name="description" content="Protótipo de e-commerce para a Drogaria São Camilo: WooCommerce + tema Astra, com estoque separado por unidade.">
+<link rel="stylesheet" href="assets/css/astra-sao-camilo.css">
+<link rel="icon" href="assets/img/favicon-sao-camilo.png">
+</head>
+<body class="woocommerce ast-header-break-point-none">
+
+<!-- ============================= TOP BAR ============================= -->
+<div class="ast-above-header" data-layer="astra" data-layer-label="Astra · Above Header">
+  <div class="ast-container">
+    <ul class="ast-above-header__list">
+      <li>✚ Farmácia de bairro há mais de 30 anos</li>
+      <li>·</li>
+      <li>10 unidades para atender você</li>
+    </ul>
+    <ul class="ast-above-header__list ast-above-header__list--right">
+      <li><a href="#unidades">Nossas unidades</a></li>
+      <li><a href="#">Televendas (00) 0000-0000</a></li>
+      <li><a href="#">Rastrear pedido</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================= HEADER ============================= -->
+<header class="site-header" data-layer="astra" data-layer-label="Astra · Header Builder">
+  <div class="ast-main-header-bar">
+    <div class="ast-container">
+
+      <a class="sc-logo" href="#">
+        <img class="sc-logo-real" src="assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo">
+      </a>
+
+      <form class="woocommerce-product-search" role="search" data-layer="woo" data-layer-label="Woo · Product Search">
+        <label class="sr-only" for="woocommerce-product-search-field">Buscar produtos</label>
+        <input id="woocommerce-product-search-field" type="search" placeholder="Busque por medicamento, marca ou princípio ativo…">
+        <button type="submit" aria-label="Buscar"><span id="ico-search"></span></button>
+      </form>
+
+      <div class="ast-header-actions">
+        <button class="ast-header-action ast-header-action--store" id="header-filial" data-abrir-filial>
+          <span id="ico-pin"></span>
+          <span class="ast-header-action__label">
+            <small>Selecione sua unidade</small>
+            <strong>Escolher filial</strong>
+          </span>
+        </button>
+
+        <button class="ast-header-action">
+          <span id="ico-user"></span>
+          <span class="ast-header-action__label">
+            <small>Entrar</small>
+            <strong>Minha conta</strong>
+          </span>
+        </button>
+
+        <button class="ast-header-action" data-abrir-carrinho data-layer="woo" data-layer-label="Woo · Cart">
+          <span id="ico-cart"></span>
+          <span class="ast-cart-count" id="cart-count" style="display:none">0</span>
+          <span class="ast-header-action__label">
+            <small>Meu</small>
+            <strong>Carrinho</strong>
+          </span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <nav class="main-navigation" data-layer="astra" data-layer-label="Astra · Primary Menu">
+    <div class="ast-container">
+      <button class="ast-menu-departments">☰ Todos os departamentos</button>
+      <ul class="main-header-menu">
+        <li><a href="#loja">Medicamentos</a></li>
+        <li><a href="#loja">Genéricos</a></li>
+        <li><a href="#loja">Dermocosméticos</a></li>
+        <li><a href="#loja">Higiene &amp; Beleza</a></li>
+        <li><a href="#loja">Mamãe &amp; Bebê</a></li>
+        <li><a href="#loja">Vitaminas</a></li>
+        <li class="menu-item--highlight"><a href="#ofertas">★ Ofertas da semana</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<section class="sc-hero">
+  <div class="ast-container">
+    <div>
+      <span class="ast-eyebrow" style="color:#ff9fae">Compre online, retire em 1 hora</span>
+      <h1>O estoque da sua unidade <em>São Camilo</em>, na palma da mão.</h1>
+      <p class="lead">
+        Escolha a filial mais perto de você e veja em tempo real o que está disponível
+        naquela loja. Retire no balcão ou receba em casa no mesmo dia.
+      </p>
+      <div class="sc-hero__cta">
+        <a class="ast-button ast-button--red" href="#ofertas">Ver ofertas da semana</a>
+        <a class="ast-button ast-button--white" href="#unidades">Conhecer as unidades</a>
+      </div>
+      <div class="sc-hero__stats">
+        <div><strong>10</strong><span>unidades integradas</span></div>
+        <div><strong>5.600+</strong><span>itens no catálogo</span></div>
+        <div><strong>1h</strong><span>retirada no balcão</span></div>
+        <div><strong>2h</strong><span>entrega na região</span></div>
+      </div>
+    </div>
+
+    <aside class="sc-hero-card">
+      <h3>De qual unidade você quer comprar?</h3>
+      <p class="muted">O preço, o frete e o estoque mudam conforme a loja escolhida.</p>
+      <div class="sc-hero-card__list" id="hero-filiais"></div>
+      <p class="muted" style="font-size:.78rem;margin:0">
+        Sua escolha fica salva no navegador e acompanha você até o checkout.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================ VANTAGENS ============================ -->
+<section class="sc-usp">
+  <div class="ast-container">
+    <div class="sc-usp__item"><span class="sc-usp__ico" id="usp-1"></span><span><strong>Entrega em até 2h</strong><span>na região da sua unidade</span></span></div>
+    <div class="sc-usp__item"><span class="sc-usp__ico" id="usp-2"></span><span><strong>Retire em 1 hora</strong><span>compre online, pegue no balcão</span></span></div>
+    <div class="sc-usp__item"><span class="sc-usp__ico" id="usp-3"></span><span><strong>Farmacêutico no WhatsApp</strong><span>orientação de segunda a sábado</span></span></div>
+    <div class="sc-usp__item"><span class="sc-usp__ico" id="usp-4"></span><span><strong>Pix, cartão e crediário</strong><span>5% de desconto no Pix</span></span></div>
+  </div>
+</section>
+
+<!-- =========================== CATEGORIAS =========================== -->
+<section class="ast-section" id="loja">
+  <div class="ast-container">
+    <div class="ast-section-head">
+      <div>
+        <span class="ast-eyebrow">Departamentos</span>
+        <h2>Encontre o que precisa</h2>
+        <p>Catálogo único, estoque por loja: você só vê o que dá pra comprar de verdade.</p>
+      </div>
+      <a class="ast-button ast-button--ghost" href="#">Ver catálogo completo</a>
+    </div>
+    <div class="sc-cats" id="grade-categorias" data-layer="woo" data-layer-label="Woo · Product Categories"></div>
+  </div>
+</section>
+
+<!-- ============================ OFERTAS ============================ -->
+<section class="ast-section ast-section--alt" id="ofertas">
+  <div class="ast-container">
+    <div class="ast-section-head">
+      <div>
+        <span class="ast-eyebrow">Ofertas da semana</span>
+        <h2>Promoções válidas na sua unidade</h2>
+        <p>Cada loja pode ter sua própria tabela de preços e seu próprio estoque — o site respeita isso.</p>
+      </div>
+      <button class="ast-button ast-button--ghost" data-abrir-filial>Trocar de unidade</button>
+    </div>
+    <ul class="products columns-4" id="loop-ofertas" data-layer="woo" data-layer-label="Woo · ul.products (loop)"></ul>
+  </div>
+</section>
+
+<!-- ============================= BANNER ============================= -->
+<section class="ast-section">
+  <div class="ast-container">
+    <div class="sc-banner">
+      <div>
+        <span class="ast-eyebrow" style="color:#ffd0d8">Medicamentos com receita</span>
+        <h2>Envie sua receita e retire pronto no balcão</h2>
+        <p>Upload no checkout, conferência do farmacêutico e separação na unidade que você escolheu. Simples assim.</p>
+      </div>
+      <div class="sc-banner__steps">
+        <div class="sc-banner__step"><b>1</b><span>Adicione o medicamento e escolha a unidade</span></div>
+        <div class="sc-banner__step"><b>2</b><span>Anexe a foto da receita no checkout</span></div>
+        <div class="sc-banner__step"><b>3</b><span>O farmacêutico valida e separa o pedido</span></div>
+        <div class="sc-banner__step"><b>4</b><span>Retire em 1h ou receba em casa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== MAIS VENDIDOS =========================== -->
+<section class="ast-section ast-section--alt">
+  <div class="ast-container">
+    <div class="ast-section-head">
+      <div>
+        <span class="ast-eyebrow">Mais vendidos</span>
+        <h2>O que a região está levando</h2>
+        <p>Ranking calculado por unidade — o que vende no Centro não é o que vende no Parque Industrial.</p>
+      </div>
+    </div>
+    <ul class="products columns-4" id="loop-vendidos" data-layer="woo" data-layer-label="Woo · ul.products (loop)"></ul>
+  </div>
+</section>
+
+<!-- ============================= UNIDADES ============================= -->
+<section class="ast-section" id="unidades">
+  <div class="ast-container">
+    <div class="ast-section-head">
+      <div>
+        <span class="ast-eyebrow">Nossas unidades</span>
+        <h2>10 lojas, 10 estoques, 1 site</h2>
+        <p>Cada filial tem sua própria página, seu horário, seu WhatsApp e seu inventário. Bom para o cliente e ótimo para o Google.</p>
+      </div>
+    </div>
+    <div class="sc-stores" id="grade-filiais"></div>
+  </div>
+</section>
+
+<!-- ============================ NEWSLETTER ============================ -->
+<section class="sc-news">
+  <div class="ast-container">
+    <div>
+      <h2>Receba as ofertas da sua unidade</h2>
+      <p>Um e-mail por semana, com o que está em promoção na loja mais perto de você.</p>
+    </div>
+    <form>
+      <input type="email" placeholder="seu@email.com.br" required>
+      <button class="ast-button ast-button--red" type="submit">Quero receber</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="site-footer" data-layer="astra" data-layer-label="Astra · Footer Builder">
+  <div class="ast-container">
+    <div class="ast-footer-widgets">
+
+      <div class="widget">
+        <a class="sc-logo" href="#" style="margin-bottom:16px">
+          <img class="sc-sym" src="assets/img/simbolo-sao-camilo.png" alt="">
+          <span class="sc-logo__text">
+            <span class="sc-logo__kicker">Drogaria</span>
+            <span class="sc-logo__name">São Camilo</span>
+          </span>
+        </a>
+        <p>Cuidando da saúde da região há mais de 30 anos, com atendimento de gente que conhece você pelo nome.</p>
+        <div class="sc-pay">
+          <span>Pix</span><span>Visa</span><span>Master</span><span>Elo</span><span>Boleto</span><span>Crediário</span>
+        </div>
+      </div>
+
+      <div class="widget">
+        <h3 class="widget-title">Institucional</h3>
+        <ul>
+          <li><a href="#">Quem somos</a></li>
+          <li><a href="#unidades">Nossas unidades</a></li>
+          <li><a href="#">Trabalhe conosco</a></li>
+          <li><a href="#">Política de privacidade</a></li>
+          <li><a href="#">Termos de uso</a></li>
+        </ul>
+      </div>
+
+      <div class="widget">
+        <h3 class="widget-title">Ajuda</h3>
+        <ul>
+          <li><a href="#">Como comprar</a></li>
+          <li><a href="#">Prazos e entregas</a></li>
+          <li><a href="#">Trocas e devoluções</a></li>
+          <li><a href="#">Envio de receita</a></li>
+          <li><a href="#">Fale com o farmacêutico</a></li>
+        </ul>
+      </div>
+
+      <div class="widget">
+        <h3 class="widget-title">Atendimento</h3>
+        <p>Televendas: (00) 0000-0000<br>
+           WhatsApp: (00) 00000-0000<br>
+           contato@exemplo.com.br</p>
+        <p>Seg a Sáb, 8h às 20h</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ast-small-footer">
+    <div class="ast-container">
+      <p class="sc-legal" style="margin:0">
+        <strong>Farmacêutico(a) responsável:</strong> [nome] — CRF-[UF] nº [000000] ·
+        <strong>Razão social:</strong> [razão social] · <strong>CNPJ:</strong> [00.000.000/0000-00] ·
+        <strong>AFE/ANVISA:</strong> [número]
+      </p>
+      <p class="sc-legal" style="margin:0">
+        SE PERSISTIREM OS SINTOMAS, O MÉDICO DEVERÁ SER CONSULTADO. Medicamentos podem causar efeitos indesejados.
+        Evite a automedicação. Venda de medicamentos sujeitos a receituário mediante apresentação e retenção da receita, conforme legislação vigente.
+      </p>
+      <p class="sc-legal" style="margin:0">
+        Protótipo de demonstração — WordPress + WooCommerce + tema Astra. Dados, preços e unidades são fictícios.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================= MODAL: escolher filial ======================= -->
+<div class="sc-modal" id="modal-filial">
+  <div class="sc-modal__box">
+    <button class="sc-modal__close" data-fechar-modal aria-label="Fechar">&times;</button>
+    <div class="sc-modal__head">
+      <h2>Escolha sua unidade</h2>
+      <p>O catálogo é o mesmo, mas o estoque, o preço e o frete são da loja que você escolher.</p>
+    </div>
+    <div class="sc-modal__body" id="modal-filiais"></div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: disponibilidade do item ==================== -->
+<div class="sc-modal" id="modal-disponibilidade">
+  <div class="sc-modal__box">
+    <button class="sc-modal__close" data-fechar-modal aria-label="Fechar">&times;</button>
+    <div class="sc-modal__head">
+      <h2 id="modal-disp-titulo">Disponibilidade por unidade</h2>
+      <p id="modal-disp-sub"></p>
+    </div>
+    <div class="sc-modal__body" id="modal-disp-lista"></div>
+  </div>
+</div>
+
+<!-- ============================== MINI-CART ============================== -->
+<div class="sc-overlay" id="overlay"></div>
+<aside class="sc-cart-panel" id="cart-panel" data-layer="woo" data-layer-label="Woo · Mini Cart">
+  <div class="sc-cart-panel__head">
+    <h2>Seu carrinho</h2>
+    <button class="sc-modal__close" style="position:static" data-fechar-carrinho aria-label="Fechar">&times;</button>
+  </div>
+  <div class="sc-cart-panel__body">
+    <div class="sc-cart-fulfilment" id="cart-fulfilment"></div>
+    <div id="cart-items"></div>
+  </div>
+  <div class="sc-cart-panel__foot">
+    <div class="woocommerce-mini-cart__total">
+      <span>Subtotal</span>
+      <strong id="cart-total">R$ 0,00</strong>
+    </div>
+    <a class="ast-button ast-button--red ast-button--block" href="#">Finalizar compra</a>
+  </div>
+</aside>
+
+<!-- ============================ NOTICE / TOGGLE ============================ -->
+<div class="woocommerce-message" id="wc-notice"></div>
+<button class="sc-layers-toggle" id="toggle-layers">
+  <span id="ico-layers"></span> Ver camadas Astra / Woo
+</button>
+
+<script src="assets/js/dados.js"></script>
+<script src="assets/js/loja.js"></script>
+</body>
+</html>

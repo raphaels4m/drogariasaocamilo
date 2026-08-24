@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Drogaria São Camilo — Apresentação visual</title>
+<style>
+:root{
+  --azul:#12276b; --azul-esc:#0b1740; --vermelho:#9f0c16; --tinta:#101828;
+  --texto:#39414f; --cinza:#7b8494; --linha:#e2e7f0; --fundo:#eef1f8;
+}
+@page { size: A4 landscape; margin: 0; }
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family:"Segoe UI",-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--texto); -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.slide{
+  width:297mm; height:210mm; padding:13mm 14mm; margin:0 auto; background:var(--fundo);
+  position:relative; overflow:hidden; page-break-after:always;
+  display:flex; flex-direction:column;
+}
+.slide:last-child{page-break-after:auto;}
+h1,h2{margin:0; color:var(--tinta); letter-spacing:-.025em; line-height:1.12;}
+
+/* -------- marca no topo -------- */
+.topo{display:flex; align-items:center; justify-content:space-between; margin-bottom:9mm; flex:none;}
+.marca{display:flex; align-items:center; gap:9px;}
+.marca img{height:30px; width:auto;}
+.capa .marca-grande img{height:62px; width:auto;}
+.marca svg{width:27px; height:27px;}
+.marca .kick{font-size:6.6pt; letter-spacing:.3em; text-transform:uppercase; color:var(--cinza); font-weight:700; display:block; line-height:1;}
+.marca .nome{font-size:12.5pt; font-weight:900; color:var(--azul); letter-spacing:-.03em; display:block; line-height:1.05;}
+.rotulo{font-size:8pt; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--vermelho);}
+
+/* -------- área da tela -------- */
+.palco{flex:1; display:flex; align-items:center; justify-content:center; min-height:0;}
+.quadro{
+  border-radius:10px; overflow:hidden; background:#fff;
+  box-shadow:0 3px 12px rgba(16,24,40,.10), 0 24px 60px rgba(16,24,40,.16);
+  border:1px solid rgba(16,24,40,.07);
+}
+/* a largura extra recorta a faixa branca que o Chrome headless deixa à direita */
+.quadro img{display:block; width:101.25%; max-width:none;}
+.quadro.t03 img{width:101.36%;}
+.quadro.t05 img{width:103.31%;}
+/* larguras calculadas para a tela ocupar no máximo 570px de altura no palco */
+.q-home{width:799px;} .q-vitrine{width:732px;} .q-disp{width:975px;}
+.q-unid{width:738px;} .q-mob{width:276px;}
+
+.legenda{
+  flex:none; margin-top:7mm; display:flex; align-items:baseline; gap:12px;
+}
+.legenda h2{font-size:14pt; font-weight:800; white-space:nowrap;}
+.legenda p{margin:0; font-size:10pt; color:var(--cinza);}
+
+/* -------- capa -------- */
+.capa{
+  background:linear-gradient(155deg,#12276b 0%,#0b1740 100%); color:#fff;
+  justify-content:center; padding:0 26mm;
+}
+.capa::after{
+  content:""; position:absolute; right:-70px; bottom:-130px; width:400px; height:400px;
+  border:44px solid rgba(255,255,255,.055); border-radius:50%;
+}
+.capa .marca-grande{display:flex; align-items:center; gap:14px; margin-bottom:16mm; position:relative; z-index:2;}
+.capa .marca-grande svg{width:58px; height:58px;}
+.capa .marca-grande .kick{font-size:8pt; letter-spacing:.32em; color:rgba(255,255,255,.6);}
+.capa .marca-grande .nome{font-size:20pt; color:#fff;}
+.capa h1{color:#fff; font-size:33pt; max-width:17em; position:relative; z-index:2;}
+.capa h1 em{font-style:normal; color:#ff9fae;}
+.capa .sub{
+  margin:14px 0 0; font-size:12pt; color:rgba(255,255,255,.76); max-width:40em;
+  position:relative; z-index:2;
+}
+.capa .selo{
+  position:absolute; top:13mm; right:14mm; font-size:8pt; font-weight:800; letter-spacing:.12em;
+  text-transform:uppercase; color:#fff; background:var(--vermelho);
+  padding:6px 14px; border-radius:999px; z-index:2;
+}
+
+/* -------- fecho -------- */
+.fecho{background:#fff; align-items:center; justify-content:center; text-align:center;}
+.fecho h1{font-size:26pt; margin-bottom:12px;}
+.fecho p{font-size:11.5pt; color:var(--cinza); max-width:44em; margin:0 auto;}
+.fecho .contato{
+  margin-top:11mm; display:inline-flex; flex-direction:column; gap:3px;
+  border-top:2.5px solid var(--vermelho); padding-top:12px;
+}
+.fecho .contato b{font-size:12pt; color:var(--tinta); font-weight:800;}
+.fecho .contato span{font-size:10pt; color:var(--cinza);}
+</style>
+</head>
+<body>
+
+<!-- ============================ CAPA ============================ -->
+<section class="slide capa">
+  <span class="selo">Protótipo</span>
+  <div class="marca-grande">
+    <img src="../assets/img/simbolo-sao-camilo.png" alt="">
+    <span>
+      <span class="kick" style="display:block;font-weight:700;text-transform:uppercase">Drogaria</span>
+      <span class="nome" style="display:block;font-weight:900;letter-spacing:-.03em;line-height:1">São Camilo</span>
+    </span>
+  </div>
+  <h1>A loja online da São Camilo, com o estoque de <em>cada unidade</em>.</h1>
+  <p class="sub">
+    O cliente escolhe a filial mais perto dele e vê o que existe naquele balcão.
+    Retirada em 1 hora ou entrega no mesmo dia.
+  </p>
+</section>
+
+<!-- ============================ HOME ============================ -->
+<section class="slide">
+  <div class="topo">
+    <div class="marca">
+      <img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo">
+    </div>
+    <span class="rotulo">Página inicial</span>
+  </div>
+  <div class="palco">
+    <div class="quadro q-home"><img src="../proposta/img/01-home.png" alt="Página inicial"></div>
+  </div>
+  <div class="legenda">
+    <h2>A escolha da unidade vem primeiro</h2>
+    <p>A partir dela, o site inteiro passa a falar daquela loja.</p>
+  </div>
+</section>
+
+<!-- =========================== VITRINE =========================== -->
+<section class="slide">
+  <div class="topo">
+    <div class="marca">
+      <img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo">
+    </div>
+    <span class="rotulo">Vitrine</span>
+  </div>
+  <div class="palco">
+    <div class="quadro q-vitrine"><img src="../proposta/img/02-vitrine.png" alt="Vitrine de produtos"></div>
+  </div>
+  <div class="legenda">
+    <h2>Estoque real, produto a produto</h2>
+    <p>Em estoque, últimas unidades ou indisponível — sempre daquela filial.</p>
+  </div>
+</section>
+
+<!-- ======================= DISPONIBILIDADE ======================= -->
+<section class="slide">
+  <div class="topo">
+    <div class="marca">
+      <img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo">
+    </div>
+    <span class="rotulo">Disponibilidade</span>
+  </div>
+  <div class="palco">
+    <div class="quadro t03 q-disp"><img src="../proposta/img/03-disponibilidade.png" alt="Disponibilidade por unidade"></div>
+  </div>
+  <div class="legenda">
+    <h2>Faltou aqui? O site mostra onde tem</h2>
+    <p>A venda muda de filial em vez de ir embora.</p>
+  </div>
+</section>
+
+<!-- =========================== UNIDADES =========================== -->
+<section class="slide">
+  <div class="topo">
+    <div class="marca">
+      <img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo">
+    </div>
+    <span class="rotulo">Unidades</span>
+  </div>
+  <div class="palco">
+    <div class="quadro q-unid"><img src="../proposta/img/04-unidades.png" alt="As dez unidades"></div>
+  </div>
+  <div class="legenda">
+    <h2>As dez lojas, cada uma com sua página</h2>
+    <p>Endereço, horário e contato — do jeito que o Google gosta.</p>
+  </div>
+</section>
+
+<!-- ============================ MOBILE ============================ -->
+<section class="slide">
+  <div class="topo">
+    <div class="marca">
+      <img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo">
+    </div>
+    <span class="rotulo">No celular</span>
+  </div>
+  <div class="palco">
+    <div class="quadro t05 q-mob"><img src="../proposta/img/05-mobile.png" alt="Versão para celular"></div>
+  </div>
+  <div class="legenda">
+    <h2>Pensado primeiro para o celular</h2>
+    <p>É de onde vem a maior parte das compras de farmácia.</p>
+  </div>
+</section>
+
+<!-- ============================= FECHO ============================= -->
+<section class="slide fecho">
+  <div class="marca" style="justify-content:center; margin-bottom:9mm">
+    <img src="../assets/img/logo-sao-camilo.png" alt="Drogaria São Camilo">
+  </div>
+  <h1>Isso tudo já está navegando.</h1>
+  <p>
+    As telas desta apresentação não são ilustração: são capturas de um protótipo real,
+    que abre no navegador e responde ao clique. Posso mostrar funcionando quando você quiser.
+  </p>
+</section>
+
+</body>
+</html>
